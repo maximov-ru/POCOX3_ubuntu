@@ -1,0 +1,33 @@
+# External firmware, installers, drivers, and downloaded tools.
+/external_soft/
+
+# Local private passwords, owner-specific values, device identifiers, and live config.
+/privacy_config.md
+
+# Local device backups and captures. These are large and may contain device-specific data.
+/backups/
+/screenshots/
+
+# Local editor/project state.
+/.idea/
+
+# Scratch workspace.
+/work/
+
+# Local pointers to the latest backup folders.
+/.current_*
+
+# Common build/download artifacts that should not accidentally enter the repo.
+*.click
+*.zip
+*.tgz
+*.tar
+*.tar.gz
+*.7z
+*.rar
+*.img
+*.iso
+*.exe
+*.dll
+*.o
+*.obj

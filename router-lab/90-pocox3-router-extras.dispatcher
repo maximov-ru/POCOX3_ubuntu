@@ -1,0 +1,24 @@
+#!/bin/sh
+
+AP_IF=${AP_IF:-ap0}
+BASE=/home/phablet/.local/share/pocox3-router
+LOG=/var/log/pocox3-router-nm-extras.log
+
+IFACE=${1:-}
+ACTION=${2:-}
+
+[ "$IFACE" = "$AP_IF" ] || exit 0
+[ -d "$(dirname "$LOG")" ] || mkdir -p "$(dirname "$LOG")"
+
+case "$ACTION" in
+    up|dhcp4-change)
+        if [ -x "$BASE/start-nm-router-extras.sh" ]; then
+            "$BASE/start-nm-router-extras.sh" >>"$LOG" 2>&1 || true
+        fi
+        ;;
+    pre-down|down)
+        if [ -x "$BASE/stop-nm-router-extras.sh" ]; then
+            "$BASE/stop-nm-router-extras.sh" >>"$LOG" 2>&1 || true
+        fi
+        ;;
+esac

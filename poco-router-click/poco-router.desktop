@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=POCO Router
+Comment=Manage POCO X3 hotspot and VPN status
+Exec=./poco-router-launcher
+Icon=poco-router.svg
+Terminal=false
+Type=Application
+X-Lomiri-Touch=true
+X-Lomiri-Single-Instance=true
+X-Lomiri-Splash-Color=#121212

@@ -1,0 +1,6 @@
+[Unit]
+Description=Update POCO X3 lockscreen status text
+
+[Service]
+Type=oneshot
+ExecStart=/home/phablet/.local/bin/pocox3-status-updater

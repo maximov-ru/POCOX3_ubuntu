@@ -1,0 +1,15 @@
+{
+    "name": "pocorouter.pocox3",
+    "version": "0.2.9",
+    "architecture": "arm64",
+    "title": "POCO Router",
+    "description": "POCO X3 router controls",
+    "maintainer": "POCO X3 local project <pocox3@localhost>",
+    "framework": "ubuntu-sdk-20.04",
+    "hooks": {
+        "app": {
+            "apparmor": "poco-router.apparmor",
+            "desktop": "poco-router.desktop"
+        }
+    }
+}

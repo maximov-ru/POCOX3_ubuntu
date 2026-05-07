@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+
+app_name="${APP_ID:-${DESKTOP_FILE_HINT:-pocorouter.pocox3_app}}"
+app_dir="${0%/*}"
+if [ "$app_dir" = "$0" ]; then
+    app_dir="."
+fi
+
+exec -a "$app_name" "$app_dir/poco-router"

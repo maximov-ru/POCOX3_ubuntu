@@ -1,0 +1,12 @@
+[Unit]
+Description=POCO X3 lockscreen status text provider
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/home/phablet/.local/bin/pocox3-status-server
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=default.target

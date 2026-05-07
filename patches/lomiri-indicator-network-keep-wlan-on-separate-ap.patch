@@ -1,0 +1,78 @@
+diff --git a/src/indicator/nmofono/hotspot-manager.cpp b/src/indicator/nmofono/hotspot-manager.cpp
+index cf3cd66..7715ffb 100644
+--- a/src/indicator/nmofono/hotspot-manager.cpp
++++ b/src/indicator/nmofono/hotspot-manager.cpp
+@@ -294,7 +294,7 @@ public:
+     void updateSettingsFromDbus()
+     {
+         setEnable(isHotspotActive());
+-        setDisconnectWifi(m_enabled);
++        setDisconnectWifi(m_enabled && shouldDisconnectWifiForHotspot());
+ 
+         QVariantDictMap settings = getConnectionSettings(*m_hotspot);
+         const char wifi_key[] = "802-11-wireless";
+@@ -332,11 +332,11 @@ public:
+ 
+     // wpa_supplicant interaction
+ 
+-    QString getTetheringInterface()
++    QString getAndroidProperty(const QString& property)
+     {
+         QString program("getprop");
+         QStringList arguments;
+-        arguments << "wifi.tethering.interface";
++        arguments << property;
+ 
+         QProcess getprop;
+         getprop.start(program, arguments);
+@@ -349,7 +349,40 @@ public:
+ 
+         QString output = getprop.readAllStandardOutput();
+         // Take just the first line
+-        return output.split("\n").first();
++        return output.split("\n").first().trimmed();
++    }
++
++    QString getTetheringInterface()
++    {
++        return getAndroidProperty("wifi.tethering.interface");
++    }
++
++    QString getWifiInterface()
++    {
++        return getAndroidProperty("wifi.interface");
++    }
++
++    bool shouldDisconnectWifiForHotspot()
++    {
++        QString tetherIface = getTetheringInterface();
++        if (tetherIface.isEmpty())
++        {
++            return true;
++        }
++
++        QString wifiIface = getWifiInterface();
++        if (wifiIface.isEmpty())
++        {
++            return true;
++        }
++
++        bool disconnect = tetherIface == wifiIface;
++        if (!disconnect)
++        {
++            qDebug() << "Keeping Wi-Fi connected because tethering interface"
++                     << tetherIface << "differs from Wi-Fi interface" << wifiIface;
++        }
++        return disconnect;
+     }
+ 
+     /**
+@@ -773,7 +806,7 @@ void HotspotManager::setEnabled(bool value)
+             return;
+         }
+ 
+-        d->setDisconnectWifi(true);
++        d->setDisconnectWifi(d->shouldDisconnectWifiForHotspot());
+ 
+         // We use Hybris to load the new device firmware
+         d->createApDevice();

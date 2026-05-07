@@ -1,0 +1,15 @@
+[Unit]
+Description=POCO X3 router rules web UI
+After=default.target
+
+[Service]
+Type=simple
+# Set these in a local drop-in or user environment, not in tracked files:
+# Environment=POCOX3_ROUTER_UI_USER=admin
+# Environment=POCOX3_ROUTER_UI_PASSWORD=CHANGE_ME
+ExecStart=/home/phablet/.local/bin/pocox3-router-ui
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=default.target

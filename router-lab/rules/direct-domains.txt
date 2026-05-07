@@ -1,0 +1,13 @@
+# One rule per line. Empty lines and # comments are ignored.
+#
+# Supported examples:
+# domain:example.com      # example.com and subdomains
+# full:example.com        # exact domain
+# keyword:google          # substring match
+# regexp:^.+\.example\.com$
+# geosite:private
+# *.example.org           # converted to domain:example.org
+# example.net             # converted to domain:example.net
+
+# Canary: should bypass VLESS and show the direct uplink IP.
+domain:ifconfig.me

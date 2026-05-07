@@ -1,0 +1,14 @@
+[Unit]
+Description=Xray VLESS-compatible proxy client
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/phablet/.local/opt/xray/xray run -config /home/phablet/.config/xray/config.json
+Restart=on-failure
+RestartSec=5s
+WorkingDirectory=/home/phablet
+
+[Install]
+WantedBy=default.target
